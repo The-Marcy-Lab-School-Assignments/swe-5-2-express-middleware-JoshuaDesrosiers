@@ -48,8 +48,12 @@ const listQuotes = (req, res, next) => {
 // getQuote — sends a single quote whose id matches req.params.id
 //   If no matching quote is found, respond with 404 and { error: 'No quote with id <id>' }
 const getQuote = (req, res, next) => {
-  const id = Number(req.params.id) || 0;
-  res.send(quotes[id-1]);
+  const id = Number(req.params.id);
+  const quote = quotes.find((q) => q.id === id);
+  if (!quote) {
+    return res.status(404).send({ error: `No quote with id ${req.params.id}` });
+  }
+  res.send(quote);
 }
 app.get('/api/quotes',listQuotes)
 app.get('/api/quotes/:id',getQuote)
